@@ -1,23 +1,29 @@
-# GlobalWork
+# Classroom AI
 
-GlobalWork is a worldwide job and microtask discovery platform. Workers register free, browse external opportunities, save listings and track applications. Employers and task platforms control selection, task availability and payment.
+An AI-powered study classroom for university learners. Paste course notes, request a structured lesson, ask follow-up questions, use browser speech recognition where supported, listen to tutor replies, and create revision quizzes.
 
 ## Run locally
-
 ```bash
 npm install
-npm start
+OPENAI_API_KEY=your_key_here npm start
 ```
+Open http://localhost:3000.
 
-Set `JWT_SECRET` and `ADMIN_EMAIL` / `ADMIN_PASSWORD` before production. Persistent data is stored in `data/globalwork.json`; mount persistent storage at `/var/data` and set `DATA_FILE=/var/data/globalwork.json` on Render.
+## Deploy on Render
+Create a Node web service connected to this repository:
+- Build command: `npm install`
+- Start command: `npm start`
+- Environment: `OPENAI_API_KEY` (secret), optionally `OPENAI_MODEL` (defaults to `gpt-4o-mini`), optionally `OPENAI_BASE_URL` for a compatible API.
 
-## Important
+Never put API keys in browser code or commit them to GitHub. Add them through Render's Environment settings. The AI endpoint is a server-side proxy with request-size and rate limits.
 
-GlobalWork aggregates third-party listings; it is not the employer or payment processor. External providers decide eligibility, availability, acceptance and payout. Listings are refreshed from public feeds and are not guaranteed to stay above 100. Never pay to apply through GlobalWork. Verify external providers before sharing personal information.
+## Features
+- Paste or type study notes and course material.
+- AI lesson generation with outcomes, stepwise explanations, examples, key terms and exam summaries.
+- Follow-up tutor chat grounded in the supplied material.
+- Speech-to-text in supported browsers and spoken responses through browser speech synthesis.
+- Revision quiz generation, answer checking and downloadable lesson notes.
+- Responsive layout for mobile and desktop.
 
-## Funding and investor marketplace
-GlobalWork also includes funding profiles for investors and donors, project listings, private conversations, daily availability confirmation, and optional email notifications. A profile is counted as "available today" only when its owner actively confirms that status on the current UTC date. The 100-active-funder figure is a platform target, not a fabricated listing guarantee.
-
-Funding conversations use the GlobalWork inbox. To send email alerts to users' registered email addresses (including Gmail), configure these Render environment variables: `SMTP_HOST`, `SMTP_PORT` (587 or 465), `SMTP_USER`, `SMTP_PASS`, and optionally `SMTP_FROM`. Without SMTP settings, messages still work in the website inbox, but email alerts are not sent.
-
-Funding profiles and projects are user-submitted and unverified by default. Admin review endpoints are available under `/api/admin/funding` and `/api/admin/funding/verify`. Never imply that a listed funder has verified capital or that a project is guaranteed funding. GlobalWork does not custody, transfer, or invest funds.
+## Limitations
+The tutor's spoken voice uses the device/browser speech engine. A photorealistic talking-head video avatar, persistent user accounts, saved cloud lessons, and native mobile app are not included in this first deploy. Those require additional services and configuration. AI responses require a valid provider API key.
