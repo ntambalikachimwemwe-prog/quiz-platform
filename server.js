@@ -4,6 +4,7 @@ const rateLimit=require('express-rate-limit');
 const path=require('path');
 const app=express();
 app.use(helmet({contentSecurityPolicy:false}));
+app.set('trust proxy',1);
 app.use(express.json({limit:'1mb'}));
 app.use('/api/',rateLimit({windowMs:60_000,limit:25,standardHeaders:true,legacyHeaders:false}));
 app.use(express.static(path.join(__dirname,'public')));
