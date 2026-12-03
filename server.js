@@ -9,7 +9,7 @@ app.use(express.json({limit:'1mb'}));
 app.use('/api/',rateLimit({windowMs:60_000,limit:25,standardHeaders:true,legacyHeaders:false}));
 app.use(express.static(path.join(__dirname,'public')));
 
-const MODEL=process.env.GEMINI_MODEL||'gemini-3.8-flash';
+const MODEL=process.env.GEMINI_MODEL||'gemini-flash-latest';
 app.get('/api/health',(req,res)=>res.json({ok:true,aiConfigured:Boolean(process.env.GEMINI_API_KEY),provider:'Google Gemini',model:MODEL}));
 
 app.post('/api/tutor',async(req,res)=>{
